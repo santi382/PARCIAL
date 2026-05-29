@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Spinner mientras carga el detalle -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- Tarjeta de detalle -->
+  <ion-card *ngIf="!loading && digimon">
+    <ion-img
+      [src]="digimon.images[0]?.href"
+      [alt]="digimon.name"
+    ></ion-img>
+    <ion-card-header>
+      <ion-card-title>{{ digimon.name }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>ID:</strong> {{ digimon.id }}</p>
+      <p><strong>Nivel:</strong> {{ digimon.levels[0]?.level || 'N/A' }}</p>
+
+      <div class="descripcion-box">
+        <span class="desc-titulo">Descripción</span>
+        <p class="desc-texto">{{ descripcion }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
